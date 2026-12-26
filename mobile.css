@@ -1,0 +1,52 @@
+/* Phone & tablet fixes for Shahd Alaa portfolio */
+html, body { overflow-x: hidden; }
+img { max-width: 100%; }
+
+/* No custom cursor / hover preview on touch screens */
+@media (hover: none), (max-width: 760px) {
+  .cur, .dimmer, img[style*="z-index: 9000"] { display: none !important; }
+}
+
+@media (max-width: 900px) {
+  /* Showcase blocks: big stage on top, list below */
+  [style*="minmax(260px, 1fr)"] { grid-template-columns: 1fr !important; gap: 22px !important; }
+  [style*="grid-template-columns: repeat(4,"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+@media (max-width: 760px) {
+  /* Top nav: compact */
+  [style*="padding: 24px 5vw; border-bottom"] { padding: 16px 5vw !important; gap: 10px !important; }
+
+  /* HERO: name, then text, then photo — nothing floating over the name */
+  [style*="position: relative; padding: 40px 5vw 0; min-height: 900px"] { min-height: 0 !important; padding: 24px 6vw 0 !important; }
+  h1[style*="clamp(120px, 21vw, 330px)"] { font-size: 27vw !important; letter-spacing: -1px !important; }
+  [style*="right: 40vw; top: 120px; width: 170px"] { right: 5vw !important; top: 74px !important; width: 88px !important; height: 88px !important; }
+  [style*="right: 40vw; top: 120px; width: 170px"] svg.spin { width: 88px !important; height: 88px !important; }
+  [style*="right: 40vw; top: 120px; width: 170px"] svg:not(.spin) { left: 32px !important; top: 32px !important; width: 24px !important; height: 24px !important; }
+  .bob[style*="position: absolute"] { display: none !important; }
+  [style*="max-width: 420px; padding: 36px 0 60px"] { max-width: none !important; padding: 22px 0 18px !important; }
+  [style*="max-width: 420px; padding: 36px 0 60px"] p[style*="font-size: 40px"] { font-size: 32px !important; }
+  [style*="right: 4vw; bottom: 0"] { position: relative !important; right: auto !important; bottom: auto !important; display: flex !important; justify-content: center !important; }
+  [style*="right: 4vw; bottom: 0"] img { height: 460px !important; width: auto !important; max-width: 92vw !important; transform: none !important; }
+
+  /* Marquee */
+  .mq[style*="font-size: 44px"] { font-size: 28px !important; }
+
+  /* INDEX rows: number | name, category under the name */
+  a.row { grid-template-columns: 38px minmax(0, 1fr) !important; gap: 4px 12px !important; padding: 14px 0 !important; }
+  a.row > span:nth-child(2) { font-size: 30px !important; }
+  a.row > span:nth-child(3) { grid-column: 2 !important; font-size: 11px !important; }
+
+  /* CinEras animated logo fits the screen */
+  svg[aria-label^="CinEras animated logo"] { flex: 0 0 auto !important; width: 100% !important; height: auto !important; overflow: hidden !important; }
+
+  /* Showcase list text smaller */
+  button[style*="all: unset"] span[style*="font-size: 30px"] { font-size: 22px !important; }
+  button[style*="all: unset"] p[style*="margin: 8px 0 0 34px"] { margin-left: 0 !important; }
+
+  /* Big section numbers/titles */
+  [style*="font-size: clamp(64px, 8vw, 130px)"] { font-size: 56px !important; }
+
+  /* Anything with a large fixed width shrinks to the screen */
+  [style*="width: 1180px"], [style*="min-width: 600px"], [style*="min-width: 520px"] { min-width: 0 !important; width: 100% !important; }
+}
